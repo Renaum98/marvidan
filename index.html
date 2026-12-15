@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Marvidan</title>
+<meta name="claude:search" content="Site institucional da barbearia Marvidan, com logo e menu no topo, abertura com foto da fachada e botão de agendar, um carrossel de fotos do portfólio que rola sozinho, tabela de serviços e preços, horários de funcionamento, um calendário de agendamento e rodapé com contato e redes sociais. O visitante escolhe um dia, vê os horários livres e confirma o horário numa janela; depois pode cancelar ou remarcar informando só o celular. Visual elegante em creme claro, marrom e verde, com tipografia sem serifa moderna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <!-- Para usar o logo em imagem, troque o conteúdo deste link por: <img src="logo.png" alt="Barbearia Marvidan"> -->
+  <a href="#inicio" class="marca">
+    <span class="marca-nome">Marvidan</span>
+    <span class="marca-sub">Barbearia</span>
+  </a>
+  <button id="menu-btn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu">
+    <a href="#portfolio">Portfólio</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#horarios">Horários</a>
+    <a href="#agendar" class="btn btn-lin">Agendar</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <!-- A foto da fachada vem do arquivo fachada.jpg, na mesma pasta do site -->
+  <div class="hero-foto" role="img" aria-label="Fachada da Barbearia Marvidan"></div>
+  <div class="hero-txt">
+    <p class="sobretitulo">Barbearia clássica</p>
+    <h1>Tradição em cada corte, cuidado em cada detalhe.</h1>
+    <p class="lead">Na Marvidan, o atendimento é feito com hora marcada e sem pressa. Cortes precisos, barba na navalha com toalha quente e um ambiente pensado para o seu conforto.</p>
+    <a href="#agendar" class="btn btn-claro">Agendar horário</a>
+  </div>
+  <p id="foto-aviso" class="foto-aviso">Espaço reservado para a foto da fachada</p>
+</section>
+
+<section id="portfolio" class="portfolio band" aria-roledescription="carrossel" aria-label="Portfólio">
+  <div class="cabeca">
+    <h2>Portfólio</h2>
+    <p>Alguns dos trabalhos feitos na Marvidan.</p>
+  </div>
+  <div class="port-palco">
+    <!-- As fotos vêm da pasta portfolio/ (veja a lista no começo do script.js) -->
+    <div id="port-trilho" class="port-trilho" tabindex="0" aria-label="Fotos do portfólio. Use as setas do teclado para navegar."></div>
+    <!-- Setas nas laterais: aparecem só no computador -->
+    <button id="port-ant" class="seta ant port-seta" type="button" aria-label="Foto anterior" aria-controls="port-trilho"></button>
+    <button id="port-prox" class="seta prox port-seta" type="button" aria-label="Próxima foto" aria-controls="port-trilho"></button>
+  </div>
+</section>
+
+<section id="servicos" class="servicos band">
+  <div class="cabeca">
+    <h2>Serviços</h2>
+    <p>Todos os atendimentos incluem consultoria de estilo e finalização com produtos profissionais.</p>
+  </div>
+  <ul id="lista-servicos" class="cardapio"></ul>
+  <p class="nota">Valores e durações de exemplo.</p>
+</section>
+
+<section id="horarios" class="agendar band">
+  <div class="horarios">
+    <h2>Horários</h2>
+    <ul id="lista-horarios" class="horas"></ul>
+  </div>
+
+  <div id="agendar" class="agenda">
+    <h2>Agende seu horário</h2>
+    <p>Escolha um dia no calendário e, em seguida, um horário livre.</p>
+
+    <div id="aviso-remarcar" class="aviso-remarcar" role="status" hidden>
+      <p id="aviso-remarcar-txt"></p>
+      <button id="desistir" type="button" class="btn btn-lin btn-peq">Desistir</button>
+    </div>
+
+    <div class="cal">
+      <div class="cal-topo">
+        <button id="mes-ant" class="seta ant" type="button" aria-label="Mês anterior"></button>
+        <strong id="mes-nome" aria-live="polite"></strong>
+        <button id="mes-prox" class="seta prox" type="button" aria-label="Próximo mês"></button>
+      </div>
+      <div class="cal-sem" aria-hidden="true">
+        <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div id="cal-dias" class="cal-dias"></div>
+    </div>
+    <p class="ja-tem">Já tem um horário? <button id="abrir-meu" type="button" class="link-botao">Cancelar ou remarcar</button></p>
+    <p class="nota">Horários ocupados de exemplo.</p>
+  </div>
+</section>
+
+<dialog id="janela" class="janela" aria-labelledby="janela-titulo">
+  <form id="form-agenda" novalidate>
+    <h2 id="janela-titulo">Confirmar horário</h2>
+    <p id="janela-quando" class="quando"></p>
+    <div id="campos">
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="tel">Telefone</label>
+        <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000" required>
+      </div>
+      <div class="campo">
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico"></select>
+      </div>
+    </div>
+    <p id="msg" class="msg" role="status"></p>
+    <div class="janela-acoes">
+      <button id="cancelar" type="button" class="btn btn-lin">Cancelar</button>
+      <button id="confirmar" type="submit" class="btn">Confirmar</button>
+    </div>
+    <p class="nota">Demonstração: a reserva fica salva apenas neste navegador.</p>
+  </form>
+</dialog>
+
+<dialog id="janela-meu" class="janela" aria-labelledby="meu-titulo">
+  <form id="form-meu" novalidate>
+    <h2 id="meu-titulo">Cancelar ou remarcar</h2>
+    <p class="quando">Use o celular informado ao agendar.</p>
+    <div class="busca-tel">
+      <div class="campo">
+        <label for="meu-tel">Celular</label>
+        <input id="meu-tel" name="meu-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-0000">
+      </div>
+      <button type="submit" class="btn">Buscar</button>
+    </div>
+    <p id="meu-msg" class="msg" role="status"></p>
+    <ul id="meus-horarios" class="meus-horarios"></ul>
+    <div class="janela-acoes">
+      <button id="meu-fechar" type="button" class="btn btn-lin">Fechar</button>
+    </div>
+    <p class="nota">Demonstração: só encontra horários feitos neste navegador.</p>
+  </form>
+</dialog>
+
+<footer class="rodape band">
+  <div class="rodape-grade">
+    <div class="rodape-col">
+      <h3>Contato</h3>
+      <!-- Troque pelos dados reais -->
+      <address>
+        <p>Endereço a definir</p>
+        <p>Telefone a definir</p>
+      </address>
+    </div>
+
+    <div class="rodape-col">
+      <h3>Redes sociais</h3>
+      <!-- Troque o # pelo link de cada perfil (ex.: https://instagram.com/seuperfil) -->
+      <ul class="lista-rodape">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+
+    <nav class="rodape-col" aria-label="Rodapé">
+      <h3>Navegação</h3>
+      <ul class="lista-rodape">
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#horarios">Horários</a></li>
+        <li><a href="#agendar">Agendar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="direitos">© <span id="ano"></span> Barbearia Marvidan</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

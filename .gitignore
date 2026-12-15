@@ -1,0 +1,15 @@
+# Cópia em arquivo único, gerada só para compartilhar (o projeto é index.html + style.css + script.js)
+marvidan-completo.html
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
