@@ -487,6 +487,7 @@
     ['.servicos > .nota'],
     ['.horarios', '.agenda'],
     ['.rodape-grade > *', true],
+    ['.mapa'],
     ['.direitos']
   ];
   if ('IntersectionObserver' in window) {

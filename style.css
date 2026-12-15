@@ -339,6 +339,36 @@ select::-ms-expand { display: none; }
   font-size: 15px; color: rgba(255, 230, 167, .82); text-decoration: none; transition: color .2s;
 }
 .lista-rodape a:hover { color: var(--creme); text-decoration: underline; text-underline-offset: 4px; }
+.endereco-destaque { color: var(--creme) !important; font-weight: 500; }
+/* Mapa do endereço */
+.mapa {
+  position: relative; max-width: 1240px; margin: 40px auto 0;
+  height: clamp(260px, 32vw, 340px);
+  border-radius: var(--raio-g); overflow: hidden;
+  background: #5a3a26; border: 1px solid rgba(255, 230, 167, .18);
+}
+.mapa iframe {
+  display: block; width: 100%; height: 100%; border: 0;
+  filter: grayscale(.2) sepia(.12); /* tom levemente quente, combinando com o site */
+}
+.mapa-cartao {
+  position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px);
+  display: grid; gap: 4px; justify-items: start;
+  padding: 14px 16px; border-radius: var(--raio);
+  background: var(--papel); color: var(--marrom);
+  box-shadow: 0 6px 20px rgba(43, 25, 15, .25);
+  line-height: 1.4;
+}
+.mapa-cartao strong { font: 600 16px var(--titulo); }
+.mapa-cartao span { font-size: 14px; }
+.mapa-cartao .btn { margin-top: 8px; }
+.mapa-cartao :focus-visible { outline-color: var(--verde); }
+@media (max-width: 700px) {
+  /* celular: cartão embaixo do mapa, para não cobrir o marcador */
+  .mapa { height: auto; display: grid; }
+  .mapa iframe { height: 240px; }
+  .mapa-cartao { position: static; max-width: none; border-radius: 0; box-shadow: none; }
+}
 .direitos {
   max-width: 1240px; margin: 44px auto 0; padding-top: 22px;
   border-top: 1px solid rgba(255, 230, 167, .18);
